@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Chocolate Day Krithu 🍫</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-start: #2b1515;
+  --bg-end: #0f0808;
+  --card: #3a1f1f;
+  --accent: #ff9db4;
+  --button: #5c2a2a;
+}
+
+body.light {
+  --bg-start: #3b1d1d;
+  --bg-end: #ffb6c1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+  transition: background 0.6s;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 18px 34px;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+  text-shadow: 0 0 12px rgba(255,157,180,0.25);
+}
+
+.subtitle {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+/* TOGGLE */
+.toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* CATS */
+.cats {
+  position: relative;
+  margin: 38px auto 28px;
+  width: 260px;
+  height: 140px;
+}
+
+.cat {
+  font-size: 4.6rem;
+  position: absolute;
+  bottom: 0;
+  animation: float 2.5s infinite ease-in-out;
+}
+
+.cat.right { right: 0; animation-delay: 0.4s; }
+.cat.left { left: 0; }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.cats.kiss .left {
+  transform: translateX(65px);
+  animation: none;
+}
+
+.cats.kiss .right {
+  transform: translateX(-65px);
+  animation: none;
+}
+
+.heart {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  opacity: 0;
+}
+
+.cats.kiss .heart {
+  opacity: 1;
+  animation: glow 1.6s infinite;
+}
+
+@keyframes glow {
+  0% { transform: translateX(-50%) scale(0); opacity: 0; }
+  50% { transform: translateX(-50%) scale(1.4); opacity: 1; }
+  100% { transform: translateX(-50%) scale(1); opacity: 0; }
+}
+
+/* BUTTON */
+button {
+  width: 90%;
+  max-width: 280px;
+  padding: 16px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(135deg, var(--button), #7a3a3a);
+  color: white;
+  font-size: 1.05rem;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* FLOATING HEARTS */
+.floating-heart {
+  position: absolute;
+  font-size: 1.1rem;
+  animation: rise 6s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 0.5; }
+  100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+.footer {
+  margin-top: 28px;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+</style>
+</head>
+
+<body>
+<div class="toggle" onclick="toggleMode()">🌙 / 🍫</div>
+
+<div class="container">
+  <h1>Happy Chocolate Day 🍫</h1>
+  <div class="subtitle">
+    Edo 💗 <br>
+    My days are sweeter because of you my baby peach🫠.
+  </div>
+
+  <div class="cats" id="cats">
+    <div class="cat left">😺</div>
+    <div class="cat right">🐱</div>
+    <div class="heart">💗</div>
+  </div>
+
+  <button onclick="playSong(this)">Play something sweet 😗</button>
+
+  <div class="footer">
+    I Love You So Much Enta Kannamma<br>
+    — FRAAAAD🌚
+  </div>
+
+  <audio id="song">
+    <source src="sawaar-loon.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+function playSong(btn) {
+  const song = document.getElementById("song");
+  const cats = document.getElementById("cats");
+
+  song.play();
+  cats.classList.add("kiss");
+  btn.innerText = "Playing for you , myy jaanuuuu 💗";
+  btn.disabled = true;
+
+  spawnHearts();
+}
+
+function spawnHearts() {
+  for (let i = 0; i < 14; i++) {
+    const h = document.createElement("div");
+    h.className = "floating-heart";
+    h.innerText = "🌷";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.bottom = "-20px";
+    h.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
